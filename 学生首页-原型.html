@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>学生首页 — A学伴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --brand:#3b82f6;
+    --brand-deep:#1d4ed8;
+    --brand-soft:#e0ecff;
+    --brand-softer:#eff5ff;
+    --bg-page:#f6f8fc;
+    --bg-card:#ffffff;
+    --ink-900:#0f172a;
+    --ink-700:#1e293b;
+    --ink-500:#64748b;
+    --ink-400:#94a3b8;
+    --ink-300:#cbd5e1;
+    --line:#e2e8f0;
+    --line-soft:#eef2f7;
+    --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+    font-family:"Plus Jakarta Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink-700);
+    background:linear-gradient(180deg,#eaf0fb 0%,#dbe5fb 100%);
+    display:flex;align-items:center;justify-content:center;
+    padding:32px 16px;font-size:14px;
+}
+
+/* 平板外框 */
+.tablet-frame{
+    width:1194px;max-width:100%;
+    background:#0f172a;border-radius:36px;padding:18px;
+    box-shadow:0 40px 80px -20px rgba(15,23,42,.45),0 0 0 1px rgba(255,255,255,.06) inset;
+    position:relative;
+}
+.tablet-frame::before{
+    content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:8px;height:8px;background:#1e293b;border-radius:50%;box-shadow:0 0 0 3px #0b1220;
+}
+.tablet-frame::after{
+    content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+    width:80px;height:4px;background:#1e293b;border-radius:4px;
+}
+.screen{
+    background:#fff;border-radius:24px;overflow:hidden;height:760px;
+    display:grid;grid-template-columns:60px 1fr;
+    position:relative;
+}
+
+/* 左侧导航 */
+.sidebar{
+    background:#fafbfd;border-right:1px solid var(--line-soft);
+    padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.brand-mini{
+    width:36px;height:36px;border-radius:11px;
+    background:linear-gradient(135deg,#67e8f9 0%,#22d3ee 100%);
+    display:flex;align-items:center;justify-content:center;color:#0f172a;
+    font-weight:800;font-size:16px;box-shadow:0 5px 12px rgba(34,211,238,.35);
+    margin-bottom:6px;
+}
+.nav-icons{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav-i{
+    width:44px;height:44px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-400);cursor:pointer;transition:all .2s var(--ease);
+    background:transparent;border:none;
+}
+.nav-i svg{width:21px;height:21px;stroke-width:1.7}
+.nav-i:hover{background:#eef2f7;color:var(--ink-700)}
+.nav-i.active{background:var(--brand-soft);color:var(--brand)}
+.nav-avatar{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg,#fde68a 0%,#fb923c 100%);
+    display:flex;align-items:center;justify-content:center;color:#7c2d12;
+    font-weight:700;font-size:13px;box-shadow:0 4px 10px rgba(251,146,60,.3);
+    cursor:pointer;
+}
+
+/* 主区 */
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+
+/* 顶部 */
+.home-head{
+    padding:18px 28px 8px 28px;background:linear-gradient(180deg,#f7faff 0%,#ffffff 100%);
+    border-bottom:1px solid var(--line-soft);
+    display:flex;align-items:center;gap:14px;
+}
+.hi{
+    font-size:24px;font-weight:800;color:var(--ink-900);letter-spacing:.3px;
+    display:flex;align-items:center;gap:10px;
+}
+.hi .badge{
+    background:linear-gradient(135deg,#60a5fa,#3b82f6);
+    color:#fff;width:38px;height:38px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:800;box-shadow:0 6px 14px rgba(59,130,246,.3);
+}
+.hi .date{color:var(--ink-500);font-size:13px;font-weight:500;margin-left:6px}
+.hi .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip-mini{
+    padding:6px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;
+    font-size:12px;color:var(--ink-500);font-weight:500;
+    display:inline-flex;align-items:center;gap:6px;
+}
+.chip-mini .dot{width:6px;height:6px;border-radius:50%;background:#10b981}
+
+/* 任务卡片网格 */
+.grid{
+    flex:1;padding:18px 28px 28px;overflow-y:auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    align-content:start;
+}
+.grid::-webkit-scrollbar{width:6px}
+.grid::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+
+.task{
+    background:#fff;border:1px solid var(--line-soft);border-radius:18px;
+    box-shadow:0 6px 16px -8px rgba(15,23,42,.08);
+    overflow:hidden;cursor:pointer;transition:all .25s var(--ease);
+    display:flex;flex-direction:column;
+}
+.task:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(59,130,246,.25);border-color:var(--brand-soft)}
+.task .cover{
+    aspect-ratio:4/3;background:#e2e8f0;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+}
+.task .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.task .cover .tag{
+    position:absolute;top:8px;left:8px;background:rgba(15,23,42,.55);
+    color:#fff;backdrop-filter:blur(6px);
+    font-size:10.5px;padding:3px 8px;border-radius:999px;font-weight:600;
+}
+.task .body{padding:12px 14px 14px}
+.task .title{
+    font-size:13.5px;font-weight:700;color:var(--ink-900);line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    min-height:38px;
+}
+.task .meta{
+    display:flex;align-items:center;gap:8px;margin-top:10px;
+    font-size:11.5px;color:var(--ink-500);
+}
+.task .meta .progress{
+    flex:1;height:5px;background:#eef2f7;border-radius:3px;overflow:hidden;
+}
+.task .meta .progress span{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#1d4ed8);border-radius:3px}
+
+/* ========= 弹窗：老师开启了分组讨论 ========= */
+.mask{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at center,rgba(15,23,42,.32) 0%,rgba(15,23,42,.55) 100%);
+    backdrop-filter:blur(2px);
+    display:flex;align-items:center;justify-content:center;z-index:50;
+    animation:fadeIn .25s var(--ease);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.modal{
+    width:480px;max-width:calc(100% - 48px);
+    background:#fff;border-radius:24px;
+    box-shadow:0 30px 60px -16px rgba(15,23,42,.45),0 0 0 1px rgba(255,255,255,.5) inset;
+    padding:36px 36px 28px;text-align:center;
+    animation:popIn .35s var(--ease);
+    position:relative;
+}
+.modal::before{
+    content:"";position:absolute;inset:-2px;border-radius:26px;
+    background:linear-gradient(135deg,rgba(96,165,250,.45),rgba(34,211,238,.2));
+    z-index:-1;filter:blur(8px);opacity:.6;
+}
+.modal .icon{
+    width:84px;height:84px;border-radius:50%;
+    background:linear-gradient(135deg,#60a5fa,#3b82f6);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;
+    box-shadow:0 14px 30px -8px rgba(59,130,246,.55),0 0 0 8px rgba(59,130,246,.12);
+    position:relative;
+}
+.modal .icon::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:2px solid rgba(59,130,246,.25);
+    animation:ripple 2.2s ease-out infinite;
+}
+@keyframes ripple{
+    0%{transform:scale(1);opacity:.7}
+    100%{transform:scale(1.35);opacity:0}
+}
+.modal .icon svg{width:42px;height:42px;color:#fff;stroke-width:2}
+.modal h2{
+    font-size:22px;font-weight:800;color:var(--ink-900);letter-spacing:.5px;
+    margin-bottom:10px;
+}
+.modal .sub{
+    font-size:14px;color:var(--brand);font-weight:700;margin-bottom:6px;
+    display:inline-block;padding:4px 12px;background:var(--brand-soft);border-radius:999px;
+}
+.modal .desc{
+    font-size:13.5px;color:var(--ink-500);line-height:1.7;margin:14px 0 18px;
+}
+.modal .group-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:999px;
+    background:var(--brand-softer);border:1px solid var(--brand-soft);
+    color:var(--brand-deep);font-weight:700;font-size:13.5px;
+    margin-bottom:22px;
+}
+.modal .group-chip .pin{
+    width:18px;height:18px;border-radius:50%;background:#ef4444;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;
+}
+.modal .group-chip .sep{color:var(--brand-soft)}
+.modal .group-chip .nm{color:var(--ink-700);font-weight:600}
+.btn-primary{
+    width:100%;padding:14px 20px;border-radius:14px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+    color:#fff;font-size:15px;font-weight:700;letter-spacing:.5px;
+    box-shadow:0 12px 24px -8px rgba(59,130,246,.55);
+    transition:all .2s var(--ease);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 16px 32px -8px rgba(59,130,246,.65)}
+.btn-primary svg{width:16px;height:16px;stroke-width:2.5}
+.btn-later{
+    margin-top:14px;background:none;border:none;cursor:pointer;
+    color:var(--ink-400);font-size:13px;font-weight:500;padding:6px 14px;
+    transition:color .2s;
+}
+.btn-later:hover{color:var(--ink-700)}
+.modal .foot{
+    margin-top:8px;font-size:11.5px;color:var(--ink-400);
+    display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.modal .foot .live{width:6px;height:6px;border-radius:50%;background:#10b981;
+    box-shadow:0 0 0 3px rgba(16,185,129,.18);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* 弹窗关闭后状态 */
+.mask.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="tablet-frame">
+    <div class="screen">
+
+        <!-- 左侧图标栏 -->
+        <aside class="sidebar">
+            <div class="brand-mini" title="A学伴">A</div>
+            <div class="nav-icons">
+                <button class="nav-i active" title="任务">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+                </button>
+                <button class="nav-i" title="作品">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </button>
+                <button class="nav-i" title="智能体">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a3 3 0 0 0-3 3v1H7a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2V5a3 3 0 0 0-3-3z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg>
+                </button>
+                <button class="nav-i" title="资源">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+                </button>
+            </div>
+            <div class="nav-avatar" title="我">光</div>
+        </aside>
+
+        <!-- 主区 -->
+        <main class="main">
+
+            <div class="home-head">
+                <div class="hi">
+                    <span class="badge">Hi</span>
+                    欢迎！
+                    <span class="date">今天是个适合探索的日子 🌱</span>
+                </div>
+                <div class="right">
+                    <span class="chip-mini"><span class="dot"></span>在线</span>
+                    <span class="chip-mini">本周已学 2 课时</span>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="task">
+                    <div class="cover">
+                        <span class="tag">科学</span>
+                        <img src="generated-images/A_clean_flat_illustration_of_a_2026-07-21T02-59-32.png" alt="小型网络搭建" />
+                    </div>
+                    <div class="body">
+                        <div class="title">小型网络搭建</div>
+                        <div class="meta">
+                            <span>进行中</span>
+                            <div class="progress"><span style="width:65%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="cover">
+                        <span class="tag">地理</span>
+                        <img src="generated-images/A_flat_illustration_of_a_smart_2026-07-21T02-59-31.png" alt="规划我的杭州" />
+                    </div>
+                    <div class="body">
+                        <div class="title">规划我的"杭州→丽水云和梯田"智慧出行</div>
+                        <div class="meta">
+                            <span>未开始</span>
+                            <div class="progress"><span style="width:0"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="cover">
+                        <span class="tag">语文</span>
+                        <img src="generated-images/A_flat_illustration_of_a_schoo_2026-07-21T02-59-32.png" alt="声动甬江" />
+                    </div>
+                    <div class="body">
+                        <div class="title">"声动甬江--礼赞母校"</div>
+                        <div class="meta">
+                            <span>进行中</span>
+                            <div class="progress"><span style="width:42%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="cover">
+                        <span class="tag">项目</span>
+                        <img src="generated-images/A_flat_illustration_of_a_30_da_2026-07-21T02-59-32.png" alt="30天环球研学" />
+                    </div>
+                    <div class="body">
+                        <div class="title">30天环球研学方案设计</div>
+                        <div class="meta">
+                            <span>已提交</span>
+                            <div class="progress"><span style="width:100%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="cover">
+                        <span class="tag">语文</span>
+                        <img src="generated-images/A_warm_flat_illustration_of_a__2026-07-21T02-59-32.png" alt="爱的一百种语言" />
+                    </div>
+                    <div class="body">
+                        <div class="title">爱的一百种语言·一封家书</div>
+                        <div class="meta">
+                            <span>进行中</span>
+                            <div class="progress"><span style="width:28%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="cover">
+                        <span class="tag">写作</span>
+                        <img src="generated-images/A_heartwarming_flat_illustrati_2026-07-21T02-59-32.png" alt="成长守护者" />
+                    </div>
+                    <div class="body">
+                        <div class="title">成长守护者--书写生命中那些闪亮的人</div>
+                        <div class="meta">
+                            <span>未开始</span>
+                            <div class="progress"><span style="width:0"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 弹窗：老师开启了分组讨论 -->
+        <div class="mask" id="modal">
+            <div class="modal" role="dialog" aria-labelledby="mt">
+                <div class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 11V8a5 5 0 0 1 10 0v3"/>
+                        <path d="M5 11h14l-1.5 9h-11L5 11z"/>
+                        <path d="M9 15l3 2 3-2"/>
+                    </svg>
+                </div>
+                <h2 id="mt">老师开启了分组讨论！</h2>
+                <div class="sub">「小小导航员：我会指路与问路」</div>
+                <p class="desc">你已被分配到 <b style="color:var(--ink-900)">A 组</b>，快去和组员一起讨论吧</p>
+                <div class="group-chip">
+                    <span class="pin">📍</span>
+                    <span>A 组</span>
+                    <span class="sep">·</span>
+                    <span class="nm">杨11</span>
+                    <span class="sep">/</span>
+                    <span class="nm">李思</span>
+                    <span class="sep">/</span>
+                    <span class="nm">王芳</span>
+                    <span class="sep">/</span>
+                    <span class="nm">张磊</span>
+                </div>
+                <button class="btn-primary" onclick="enterDiscussion()">
+                    进入讨论
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="13 6 19 12 13 18"/>
+                    </svg>
+                </button>
+                <button class="btn-later" onclick="closeModal()">稍后再说</button>
+                <div class="foot">
+                    <span class="live"></span>
+                    老师发起的活动，组员 4 人已就位
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function closeModal(){
+    document.getElementById('modal').classList.add('hidden');
+}
+function enterDiscussion(){
+    window.location.href = '任务讨论-原型.html';
+}
+// 任务卡：演示态点击提示
+document.querySelectorAll('.task').forEach(t => {
+    t.addEventListener('click', () => {
+        const name = t.querySelector('.title').textContent.trim();
+        alert('原型演示：即将进入「' + name + '」任务详情');
+    });
+});
+</script>
+
+</body>
+</html>
